@@ -43,10 +43,7 @@ def _plot_two_curves(x_values, y_values_one, y_values_two, name_one, name_two,
     plt.legend()
     plt.tight_layout()
     plt.show()
-    
-#############
-# Problem 1 
-#############
+
 
 class SimplePike:
     """A pike without an explicit behavioural profile."""
@@ -73,6 +70,10 @@ class SimplePike:
         return random.random() < self.death_prob
 
     def reproduce(self, pop_density, env_factor=1.0):
+        ## env_factor represents the hydrological conditions during spring
+        #if env_fator <1, it reduces the probability of recruitment
+        #if env_fator >1, it increases the probability of recruitment
+        #if env_factor = 1, it is neutral
         """Attempts to produce a recruit, subject to maturity and density.
 
         Immature fish do not consume random draws. The probability is clipped
@@ -99,7 +100,7 @@ class Reservoir:
         """Returns the current number of pike."""
         return len(self.pikes)
 
-    def update(self, env_factor=1.0):
+    def update(self, env_factor=1.0): 
         """Runs mortality, density calculation, ageing, and reproduction.
 
         Density is calculated after mortality and before reproduction. Recruits
@@ -134,6 +135,7 @@ def simulation_without_control(num_trials=50, num_steps=60, birth_prob=0.75,
         _plot_one_curve(range(num_steps), means, "Ano", "Número de lúcios",
                         "Dinâmica populacional sem controlo")
     return populations
+
 
 
 def calc_pop_avg(populations, t):

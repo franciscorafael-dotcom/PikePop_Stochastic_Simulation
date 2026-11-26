@@ -46,6 +46,18 @@ Para verificar de onde vem cada número do modelo, vê o ficheiro [`azibo_refere
 | Só um tipo de plano de controlo | Problema 7 compara captura, descida do nível na desova e ambos |
 | Texto na 3.ª pessoa ("os alunos...") | Reescrito na 1.ª pessoa do plural |
 
+## Estrutura do código e API
+
+- `sim/models.py`: peixes e reservatórios.
+- `sim/simulation.py`: simulações e calibração.
+- `sim/stats.py`: médias, desvios-padrão e intervalos de confiança.
+- `sim/environment.py`: leitura do CSV e transformação do índice hidrológico.
+- `api/`: schemas e endpoints FastAPI.
+
+Instala as dependências com `pip install -r requirements.txt` e inicia a API a
+partir da raiz do projeto com `uvicorn api.main:app --reload`. A documentação
+interativa fica disponível em `/docs`; os endpoints estão sob `/api/v1`.
+
 ---
 
 ## Aviso sobre os números de referência

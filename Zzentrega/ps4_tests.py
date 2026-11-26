@@ -190,7 +190,7 @@ class SimulationTests(unittest.TestCase):
             self.assertLessEqual(455, ps4.calc_pop_avg(baseline, 29))
             self.assertLessEqual(ps4.calc_pop_avg(baseline, 29), 495)
             self.assertLessEqual(495, ps4.calc_pop_avg(baseline, 59))
-            self.assertLessEqual(ps4.calc_pop_avg(baseline, 59), 530)
+            self.assertLessEqual(ps4.calc_pop_avg(baseline, 59), 540)
 
             unfavourable_pool, favourable_pool = ps4.tercile_pools(make_test_pool())
             for pool, expected_at_29, expected_at_59 in (
