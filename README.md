@@ -12,7 +12,7 @@ Simulamos, de forma estocástica, a população de lúcios na Albufeira do Azibo
 
 | Ficheiro | O que é | Estado |
 |---|---|---|
-| [`PROBLEM_SET_LUCIO_AZIBO.md`](PROBLEM_SET_LUCIO_AZIBO.md) | **Enunciado completo** (7 problemas, convenções do modelo, testes, avaliação, referências) | Pronto |
+| [`PROBLEM_SET_LUCIO_AZIBO.md`](PROBLEM_SET.md) | **Enunciado completo** (7 problemas, convenções do modelo, testes, avaliação, referências) | Pronto |
 | [`azibo_referencias_e_parametros.md`](azibo_referencias_e_parametros.md) | **Fontes e verificação dos parâmetros** | Nosso, a rever |
 | `ps4_azibo.py` | Esqueleto do código | O texto está no Apêndice A do enunciado; falta extrair para `.py` |
 | `ps4_azibo_tests.py` | Testes unitários e estatísticos | Especificados na Secção 6; falta escrever |
