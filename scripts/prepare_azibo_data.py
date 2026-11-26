@@ -28,3 +28,15 @@ df_clean = df[df["mes"].isin([3, 5])][["ano", "mes", "volume_pct"]].copy()
 df_clean.to_csv(DATA_DIR / "azibo_volume_data_clean.csv", index=False)
 
 print(df_clean.shape)
+
+# Report spring gaps for each year represented in the dataset's spring series.
+# A year without either March or May cannot be used to calculate the spring index.
+available_months = df_clean.groupby("ano")["mes"].apply(set).to_dict()
+first_year = int(df_clean["ano"].min())
+last_year = int(df_clean["ano"].max())
+for year in range(first_year, last_year + 1):
+    months = available_months.get(year, set())
+    missing = [month_name for month_number, month_name in ((3, "March"), (5, "May"))
+               if month_number not in months]
+    if missing:
+        print(f"{year}: missing {', '.join(missing)}")
