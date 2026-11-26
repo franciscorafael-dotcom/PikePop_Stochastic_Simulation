@@ -56,7 +56,11 @@ Para verificar de onde vem cada número do modelo, vê o ficheiro [`azibo_refere
 
 Instala as dependências com `pip install -r requirements.txt` e inicia a API a
 partir da raiz do projeto com `uvicorn api.main:app --reload`. A documentação
-interativa fica disponível em `/docs`; os endpoints estão sob `/api/v1`.
+interativa fica disponível em `/docs`; a interface está na raiz (`/`) e os
+endpoints estão sob `/api/v1`.
+
+O dashboard é servido pela própria API e usa imagens locais de `assets/`. Não
+precisa de uma framework ou de pedidos a serviços externos para mostrar as fontes.
 
 ---
 

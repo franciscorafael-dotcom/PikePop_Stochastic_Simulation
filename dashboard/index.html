@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b25">
+  <link rel="icon" type="image/png" href="/assets/icon.png">
+  <title>Azibo — Dinâmica do Lúcio</title>
+  <link rel="stylesheet" href="/dashboard/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Azibo, início">
+      <span class="brand-mark" aria-hidden="true">≈</span>
+      <span>Azibo</span>
+    </a>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Ativar modo escuro" title="Alternar tema"><span id="theme-icon" aria-hidden="true">☾</span></button>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>O futuro da<br><em>população de lúcios.</em></h1>
+        <p class="intro">Um pequeno laboratório para explorar a vida do lúcio nas águas tranquilas do Azibo.</p>
+        <a href="#explorer" class="text-link">Explorar simulações <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art">
+        <img class="hero-pike" src="/assets/pike.jpg" alt="Lúcio a saltar da água">
+      </div>
+    </section>
+
+    <section class="data-strip" aria-label="Resumo dos dados ambientais">
+      <div><span class="strip-label">Anos com dados</span><strong id="years-count">—</strong></div>
+      <div><span class="strip-label">Variação na primavera</span><strong id="spring-range">—</strong></div>
+      <div><span class="strip-label">Local</span><strong>Albufeira do Azibo</strong></div>
+      <p id="data-note">A carregar a série ambiental…</p>
+    </section>
+
+    <section class="explorer" id="explorer">
+      <div class="section-heading">
+        <div><h2>Vamos experimentar?</h2></div>
+      </div>
+
+      <div class="workspace">
+        <aside class="controls-panel">
+          <div class="mode-switch" role="tablist" aria-label="Tipo de simulação">
+            <button class="mode-button active" id="baseline-tab" role="tab" aria-selected="true" type="button">Natural</button>
+            <button class="mode-button" id="managed-tab" role="tab" aria-selected="false" type="button">Com captura</button>
+          </div>
+          <form id="simulation-form">
+            <div class="field-group">
+              <label for="scenario">Condições ambientais</label>
+              <select id="scenario" name="scenario">
+                <option value="all">Todos os anos observados</option>
+                <option value="favourable">Primaveras favoráveis</option>
+                <option value="unfavourable">Primaveras desfavoráveis</option>
+              </select>
+            </div>
+            <div class="range-field"><label for="trials">Ensaios <output id="trials-output">50</output></label><input id="trials" type="range" min="10" max="200" step="10" value="50"></div>
+            <div class="range-field"><label for="steps">Anos simulados <output id="steps-output">60</output></label><input id="steps" type="range" min="20" max="120" step="10" value="60"></div>
+            <div class="two-fields">
+              <div class="field-group"><label for="birth">Recrutamento</label><input id="birth" type="number" min="0" max="1" step="0.05" value="0.75"></div>
+              <div class="field-group"><label for="death">Mortalidade</label><input id="death" type="number" min="0" max="1" step="0.05" value="0.25"></div>
+            </div>
+            <div class="two-fields managed-field"><div class="field-group"><label for="control-step">Início da captura</label><input id="control-step" type="number" min="0" max="119" value="30"></div>
+              <div class="field-group"><label for="capture">Captura ativa</label><input id="capture" type="number" min="0" max="1" step="0.05" value="0.15"></div></div>
+            <div class="managed-field field-group"><label for="drawdown">Fator de descida da água</label><input id="drawdown" type="number" min="0" max="2" step="0.1" value="1"></div>
+            <button class="run-button" id="run-button" type="submit"><span>Executar simulação</span><span aria-hidden="true">↗</span></button>
+          </form>
+        </aside>
+
+        <div class="results-panel">
+          <div class="results-head"><div><h3 id="result-title">A população ao longo do tempo</h3></div><span class="unit-label">Média e intervalo de confiança</span></div>
+          <div class="chart-wrap"><svg id="population-chart" viewBox="0 0 900 360" role="img" aria-label="Gráfico da população ao longo dos anos"></svg></div>
+          <div class="legend"><span><i class="legend-line total-line"></i>População total</span><span class="managed-field"><i class="legend-line shy-line"></i>Perfil tímido</span><span><i class="legend-band"></i>Intervalo de confiança</span></div>
+          <div class="metric-grid">
+          <article class="metric-card"><span>População final média</span><strong id="final-pop">—</strong><small>indivíduos no último ano</small></article>
+            <article class="metric-card managed-field"><span>Perfil tímido</span><strong id="final-shy">—</strong><small>média no último ano</small></article>
+            <article class="metric-card managed-field"><span>Probabilidade de extinção</span><strong id="extinction">—</strong><small>estimada nos ensaios</small></article>
+          </div>
+          <p class="status-message" id="run-status" aria-live="polite">Executa uma simulação para ver os resultados.</p>
+        </div>
+      </div>
+    </section>
+    <footer><span></span></footer>
+  </main>
+  <script src="/dashboard/app.js" defer></script>
+</body>
+</html>
