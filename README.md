@@ -1,69 +1,111 @@
-# Dinâmica Populacional do Lúcio (*Esox lucius*) na Albufeira do Azibo
+# Dinâmica Populacional do Lúcio na Albufeira do Azibo
 
-Proposta de problem set para **Computação Básica**, adaptada do *Problem Set 4: Simulating the Spread of Disease and Bacteria Population*.
+Projeto de simulação estocástica da população de lúcio (*Esox lucius*) na Albufeira do Azibo. O modelo compara a dinâmica sem controlo com cenários de captura seletiva, perfis comportamentais e variação hidrológica baseada em dados do reservatório. O repositório também inclui uma API FastAPI e um dashboard web local.
 
 **Grupo:** Francisco Veiga (al82066) · Marco Maceda (al66694)
 
-Simulamos, de forma estocástica, a população de lúcios na Albufeira do Azibo (Macedo de Cavaleiros) e avaliamos o efeito de um plano de captura seletiva quando alguns peixes são mais difíceis de capturar do que outros. O modelo usa dados reais (a série de volume armazenado da albufeira) e parâmetros retirados da literatura.
+## Estado e documentação
 
----
+O código reutilizável está em `sim/`, a API em `api/`, o dashboard em `dashboard/`, os dados em `data/` e os testes existentes em `tests/`. O enunciado descreve os problemas e a metodologia; não é o relatório final da entrega. Este repositório não contém o PDF final do relatório.
 
-## Ficheiros
+- [Enunciado e especificação do modelo](docs/PROBLEM_SET.md)
+- [Referências e justificação dos parâmetros](docs/azibo_referencias_e_parametros.md)
+- [Notas sobre os dados ambientais](docs/DATA.md)
 
-| Ficheiro | O que é | Estado |
-|---|---|---|
-| [`PROBLEM_SET_LUCIO_AZIBO.md`](PROBLEM_SET.md) | **Enunciado completo** (7 problemas, convenções do modelo, testes, avaliação, referências) | Pronto |
-| [`azibo_referencias_e_parametros.md`](azibo_referencias_e_parametros.md) | **Fontes e verificação dos parâmetros** | Nosso, a rever |
-| `ps4_azibo.py` | Esqueleto do código | O texto está no Apêndice A do enunciado; falta extrair para `.py` |
-| `ps4_azibo_tests.py` | Testes unitários e estatísticos | Especificados na Secção 6; falta escrever |
-| `plot_helpers.py` | `make_one_curve_plot`, `make_two_curve_plot` | Falta escrever |
-| `data/azibo_volume_mensal.csv` | Série real do volume armazenado (SNIRH) | Falta descarregar (passos na Secção 3 do enunciado) |
+## Requisitos
 
-## Fontes dos parâmetros
+- Python 3.10 ou superior (o projeto usa anotações de tipos modernas).
+- `pip` disponível na instalação de Python.
+- A instalação das dependências requer acesso à Internet.
 
-Para verificar de onde vem cada número do modelo, vê o ficheiro [`azibo_referencias_e_parametros.md`](azibo_referencias_e_parametros.md). A tabela de parâmetros do enunciado (Secção 4.5) indica, para cada valor, se é **oficial**, da **literatura**, uma **escala**, um **pressuposto** ou **calibrado**.
+## Instalar e executar
 
-**Critério para manter uma entrada nesse ficheiro:** sustenta um valor da Secção 2 ou da tabela 4.5 do enunciado. O que não sustenta nenhum valor sai.
+Execute os comandos a partir da pasta raiz do projeto. A criação do ambiente virtual e a ativação variam conforme o terminal.
 
----
+### Windows PowerShell
 
-## Correções face à proposta anterior
+```powershell
+py -m venv .venv
+& .\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+python -m uvicorn api.main:app --reload
+```
 
-| Problema identificado | Como o corrigimos |
+Se a política de execução impedir a ativação do ambiente, permita scripts apenas nesta sessão e volte a ativar:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+& .\.venv\Scripts\Activate.ps1
+```
+
+### Windows Command Prompt (CMD)
+
+```bat
+py -m venv .venv
+.venv\Scripts\activate.bat
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+python -m uvicorn api.main:app --reload
+```
+
+### Linux
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+python -m uvicorn api.main:app --reload
+```
+
+Em Debian/Ubuntu, se `venv` não estiver instalado, instale o pacote `python3-venv` através do gestor de pacotes da distribuição e repita os comandos.
+
+### macOS
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+python -m uvicorn api.main:app --reload
+```
+
+Com o servidor em execução, abra [http://127.0.0.1:8000](http://127.0.0.1:8000) para usar o dashboard. A documentação interativa da API está em [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs). Para parar o servidor, use `Ctrl+C` no terminal. Para sair do ambiente virtual, execute `deactivate`.
+
+## Dados ambientais
+
+O dashboard e o endpoint ambiental usam `data/azibo_volume_data_clean.csv`, preparado a partir do ficheiro de origem `data/azibo_volume_data.csv`. O modelo calcula, para cada ano com ambos os registos, a diferença entre o volume percentual de maio e o de março; anos incompletos são excluídos. As instruções e lacunas conhecidas estão em [docs/DATA.md](docs/DATA.md).
+
+Para voltar a preparar o CSV limpo, com o ambiente virtual ativo, execute na raiz:
+
+```bash
+python scripts/prepare_azibo_data.py
+```
+
+O comando é igual nos quatro terminais depois de ativar o ambiente virtual. O script requer as dependências listadas em `requirements.txt`.
+
+## Testes
+
+Para executar a suite existente, na raiz do projeto e com o ambiente virtual ativo:
+
+```bash
+python -m pytest
+```
+
+## Estrutura do projeto
+
+| Caminho | Conteúdo |
 |---|---|
-| Os dados reais só serviam de contexto, sem entrar no modelo | A série de volume armazenado do SNIRH passa a ser o **forçamento ambiental**. Os cenários A e B são os terços de anos mais favoráveis e mais desfavoráveis da série real, e não taxas inventadas |
-| Sem calibração nem validação | Problema 4: `fit_birth_prob` calibra por estacionaridade e valida contra um facto documentado (impacto em ~10–20 anos). Fica explícito que não há série pública de abundância |
-| "Adaptação" biologicamente fraca | Substituída por **perfis comportamentais** (tímido/ativo), com evidência em lúcio [Monk et al. 2021] e custo reprodutivo para o tipo tímido |
-| "Só os adaptados sobrevivem" era irrealista | Captura **parcial**: ativos 15 % ao ano, tímidos 3 % ao ano, dentro do intervalo da literatura (< 15 % por redes; 4–20 % em pesca recreativa) |
-| Mutação dependente da densidade, sem base biológica | Removida. A herança do tipo tem probabilidade `inherit_prob`, independente da densidade |
-| Risco de extinção no Cenário B não explicitado | Passa a haver **probabilidade de extinção** com IC e valores de referência (A ≈ 0, B ≈ 0,10) |
-| Fórmula de reprodução e ordem de eventos ambíguas | Secções 4.2 a 4.4: ordem exata dos eventos, definição de `pop_density` e **ordem dos sorteios** |
-| Testes vagos e não reprodutíveis | 22 testes unitários deterministas e 12 estatísticos com semente fixa e bandas de tolerância |
-| Números físicos sem fonte | Todos ligados a fontes. Retirámos "área de concessão de pesca de 223,017 ha" (não conseguimos verificar) e "introduzida ilegalmente" (não confirmado para o Azibo) |
-| Escala confusa ("1 indivíduo por 0,41 ha") | `max_pop = 1000` é uma **unidade de escala**; reportamos razões face ao estado pré-controlo |
-| Resto de "capacidade do paciente" | Corrigido |
-| Sem critérios de avaliação nem carga horária | Secção 7 do enunciado |
-| Só um tipo de plano de controlo | Problema 7 compara captura, descida do nível na desova e ambos |
-| Texto na 3.ª pessoa ("os alunos...") | Reescrito na 1.ª pessoa do plural |
+| `sim/` | Classes do modelo, simulações, estatística e transformação ambiental |
+| `api/` | Aplicação FastAPI, rotas e schemas de validação |
+| `dashboard/` | Interface web servida pela própria API |
+| `data/` | Série original e CSV de volume limpo |
+| `scripts/` | Preparação dos dados ambientais |
+| `tests/` | Testes unitários e de simulação |
+| `plots/` | Funções auxiliares de gráficos |
+| `docs/` | Enunciado, referências e notas dos dados |
 
-## Estrutura do código e API
+## Limites e resultados
 
-- `sim/models.py`: peixes e reservatórios.
-- `sim/simulation.py`: simulações e calibração.
-- `sim/stats.py`: médias, desvios-padrão e intervalos de confiança.
-- `sim/environment.py`: leitura do CSV e transformação do índice hidrológico.
-- `api/`: schemas e endpoints FastAPI.
-
-Instala as dependências com `pip install -r requirements.txt` e inicia a API a
-partir da raiz do projeto com `uvicorn api.main:app --reload`. A documentação
-interativa fica disponível em `/docs`; a interface está na raiz (`/`) e os
-endpoints estão sob `/api/v1`.
-
-O dashboard é servido pela própria API e usa imagens locais de `assets/`. Não
-precisa de uma framework ou de pedidos a serviços externos para mostrar as fontes.
-
----
-
-## Aviso sobre os números de referência
-
-Os valores de referência do enunciado (Secção 6.3) vêm de uma solução nossa corrida com uma **série hidrológica sintética**, porque ainda não descarregámos a série real do SNIRH. Com a série real os números mudam em pormenor. Devemos **voltar a correr** a solução com os dados reais e atualizar as bandas.
+`max_pop` é uma escala do modelo, não um censo de lúcios. Não há no projeto uma série pública de abundância do Azibo para validar diretamente a população simulada. Os resultados são explorações do modelo e dependem dos pressupostos descritos no enunciado. Os valores de referência publicados na secção de testes estatísticos do enunciado foram calculados com uma série ambiental sintética; não devem ser apresentados como resultados recalculados com a série real sem executar essa análise.

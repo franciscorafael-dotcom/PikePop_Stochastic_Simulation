@@ -6,7 +6,7 @@
 
 Baseado no *Problem Set 4: Simulating the Spread of Disease and Bacteria Population* (6.0002). Mantemos a estrutura do original (classes, herança, simulação estocástica, intervalos de confiança, relatório) e substituímos o problema por um caso real, com dados reais e biologia defensável.
 
-**Entregamos:** `ps4_azibo.py` (código) e `ps4_azibo_writeup.pdf` (relatório).
+**Entrega prevista no enunciado:** código e `ps4_azibo_writeup.pdf` (relatório). O código implementado neste repositório foi entretanto organizado em módulos; este documento mantém a especificação académica e o apêndice de esqueleto como referência, não como descrição da estrutura atual dos ficheiros.
 
 ---
 
@@ -47,21 +47,22 @@ Não existe uma fórmula fechada que responda a isto: a população depende de a
 
 | Ficheiro | Conteúdo |
 |---|---|
-| `ps4_azibo.py` | Esqueleto do código a implementar (Apêndice A) |
-| `ps4_azibo_tests.py` | Testes unitários e estatísticos (Secção 6) |
-| `plot_helpers.py` | `make_one_curve_plot` e `make_two_curve_plot` |
-| `data/azibo_volume_mensal.csv` | Série real do volume armazenado (ver abaixo) |
+| `sim/` | Implementação modular do modelo, estatística, simulação e ambiente |
+| `tests/` | Testes unitários existentes para os módulos reutilizáveis |
+| `plots/plot_helpers.py` | Funções auxiliares de gráficos |
+| `data/azibo_volume_data.csv` | Série de origem do volume armazenado |
+| `data/azibo_volume_data_clean.csv` | Série preparada usada pela aplicação |
 | [`azibo_referencias_e_parametros.md`](azibo_referencias_e_parametros.md) | Fontes e verificação dos parâmetros |
 
-### Dados reais: `azibo_volume_mensal.csv`
+### Dados reais: `azibo_volume_data_clean.csv`
 
-Colunas: `ano,mes,volume_pct`, onde `volume_pct` é o volume armazenado **no fim do mês** em percentagem da capacidade total (54 470 dam³).
+O ficheiro preparado contém o volume armazenado em março e maio em percentagem da capacidade total (54 470 dam³). A implementação atual aceita os cabeçalhos `ano,mes,volume_pct` ou `year,month,vol_pct`.
 
 Como o construímos:
 
-1. No portal SNIRH ([R13]), obter a série de volume armazenado da albufeira do **Azibo** (dam³).
-2. Para cada ano, guardar o valor do fim de **março** (`mes=3`) e do fim de **maio** (`mes=5`).
-3. Calcular `volume_pct = 100 * volume_dam3 / 54470`.
+1. A série de origem descarregada do portal SNIRH ([R13]) está em `data/azibo_volume_data.csv`.
+2. `scripts/prepare_azibo_data.py` seleciona os registos de março e maio e calcula `volume_pct = 100 * volume_dam3 / 54470`.
+3. A aplicação lê `data/azibo_volume_data_clean.csv`; anos sem observações de ambos os meses não entram no índice primaveril.
 
 Este ficheiro alimenta o **forçamento ambiental** do modelo (Problema 4). Os anos sem os dois meses ficam de fora.
 
@@ -176,7 +177,7 @@ Registamos no relatório o IC a 95 % da população **sem controlo** em `t = 29`
 É aqui que os dados reais entram no modelo.
 
 **4.1 Forçamento ambiental (dados reais).**
-- `load_spring_index(filename)`: lê `azibo_volume_mensal.csv` e devolve um dicionário `{ano: volume_pct(maio) − volume_pct(março)}`, em pontos percentuais. Só inclui anos com os dois meses. Uma descida na primavera é desfavorável ao recrutamento [R11]; uma subida é favorável [R12].
+- `load_spring_index(filename)`: lê o CSV preparado (`data/azibo_volume_data_clean.csv`) e devolve um dicionário `{ano: volume_pct(maio) − volume_pct(março)}`, em pontos percentuais. Só inclui anos com os dois meses. Uma descida na primavera é desfavorável ao recrutamento [R11]; uma subida é favorável [R12].
 - `standardize(values)`: devolve os *z-scores* (média 0, desvio-padrão populacional 1).
 - `tercile_pools(z)`: devolve `(desfavoraveis, favoraveis)`, isto é, os `len(z)//3` valores mais baixos e os `len(z)//3` mais altos.
 - `env_factor(z, gamma=0.25, lo=0.5, hi=1.5)`: devolve `min(hi, max(lo, 1 + gamma × z))`.
@@ -258,7 +259,9 @@ No `ps4_azibo_writeup.pdf` incluímos os **3 gráficos** (Problema 2 e os dois d
 
 ---
 
-## 6. Testes (`ps4_azibo_tests.py`)
+## 6. Testes (especificação de referência)
+
+Os testes descritos nesta secção são a especificação originalmente proposta. A implementação atual tem testes em `tests/`; a secção estatística abaixo documenta valores de referência antigos baseados numa série sintética e não resultados recalculados com os dados atuais.
 
 ### 6.1 Série de teste (sintética)
 
@@ -575,7 +578,7 @@ if __name__ == "__main__":
     # Problema 3: calc_95_ci(populations, 29) e calc_95_ci(populations, 59)
 
     # Problema 4
-    index = load_spring_index("data/azibo_volume_mensal.csv")
+    index = load_spring_index("data/azibo_volume_data_clean.csv")
     z = standardize(list(index.values()))
     unfavourable, favourable = tercile_pools(z)
 
