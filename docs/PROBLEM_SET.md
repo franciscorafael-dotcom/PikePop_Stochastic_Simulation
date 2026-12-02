@@ -166,11 +166,11 @@ Implementamos, **sem** `numpy.std`:
 - `calc_pop_avg(populations, t)`: média entre ensaios no instante `t`.
 - `calc_pop_std(populations, t)`: desvio-padrão **populacional** (divide por `n`).
 - `calc_95_ci(populations, t)`: devolve `(média, 1.96 × SEM)` com `SEM = σ / √n`.
-- `calc_prop_ci(successes, n)`: devolve `(p, 1.96 × √(p(1−p)/n))`, para estimar **proporções** (por exemplo, a probabilidade de extinção).
+- `calc_prop_ci(successes, n)`: devolve `(p, inferior, superior)`, o IC de **Wilson** a 95 % para **proporções** (por exemplo, a probabilidade de extinção). Com `z = 1,96`: centro `= (p + z²/2n) / (1 + z²/n)` e meia-largura `= z / (1 + z²/n) × √(p(1−p)/n + z²/4n²)`.
 
 Registamos no relatório o IC a 95 % da população **sem controlo** em `t = 29` e `t = 59`.
 
-> **Limite a discutir (Problema 7).** O IC de proporção acima (Wald) é fraco quando `p` está perto de 0 ou de 1 e `n` é pequeno. Com `p = 0` devolve largura 0, o que **não** significa certeza.
+> **Porque Wilson e não Wald (Problema 7).** O IC de Wald, `p ± 1,96 × √(p(1−p)/n)`, é fraco quando `p` está perto de 0 ou de 1 e `n` é pequeno: com `p = 0` devolve largura 0, o que **não** significa certeza. O IC de Wilson não é simétrico em torno de `p` e mantém largura positiva nesses casos (por exemplo, 0 extinções em 20 ensaios dá `[0; 0,161]`).
 
 ### Problema 4: Dados reais e calibração
 
@@ -252,7 +252,7 @@ No `ps4_azibo_writeup.pdf` incluímos os **3 gráficos** (Problema 2 e os dois d
 4. O que acontece à subpopulação tímida depois do controlo e que implicações isso tem para a gestão real do Azibo?
 
 **Análise adicional**
-5. **Extinção.** Qual a probabilidade de extinção em A e em B, com IC? Porque é que o IC de Wald engana quando `p = 0`? Como o poderíamos melhorar (por exemplo, mais ensaios ou um IC de Wilson)?
+5. **Extinção.** Qual a probabilidade de extinção em A e em B, com IC? Porque é que o IC de Wald engana quando `p = 0`, e o que muda com o IC de Wilson que usamos? Que outras melhorias seriam possíveis (por exemplo, mais ensaios)?
 6. **Sensibilidade.** No cenário com todos os anos (`env_pool` completo), variamos **um parâmetro de cada vez** e registamos `N(59)/N(29)`: `shy_cost ∈ {0, 0.15, 0.30}`, `capture_prob_shy ∈ {0.03, 0.08}`, `gamma ∈ {0, 0.25}`, `death_prob ∈ {0.20, 0.25, 0.30}`. Qual o parâmetro que mais pesa? O que acontece com `gamma = 0`?
 7. **Plano alternativo.** Acrescentamos o argumento `drawdown_factor` (por omissão `1.0`) que multiplica o `env_factor` **a partir de `control_step`**, para modelar uma descida controlada do nível na época de desova, que expõe ovos e juvenis [R11]. Comparamos "só captura", "só descida" (`0.6`) e "ambos" em A, B e no cenário completo. Esta medida é hipotética e exige compatibilização com a rega e o abastecimento [R1] e com a gestão da Paisagem Protegida [R2].
 8. **Limitações.** O que o modelo ignora? (sexos, tamanho e crescimento, presas e ciprinídeos, migração, tipo de comportamento binário, `gamma` e `shy_cost` assumidos, ausência de série de abundância para validar.)
@@ -285,7 +285,7 @@ def make_test_pool(seed=12345, n=30):
 | U1 | `calc_pop_avg([[10,1],[14,3]], 0)` | `12.0` |
 | U2 | `calc_pop_std` na mesma entrada | `2.0` |
 | U3 | `calc_95_ci` na mesma entrada | `(12.0, 2.7719…)` |
-| U4 | `calc_prop_ci(30, 100)` | `(0.3, 0.0898…)` |
+| U4 | `calc_prop_ci(30, 100)` / `calc_prop_ci(0, 20)` | `(0.3, 0.2189…, 0.3959…)` / `(0.0, 0.0, 0.1611…)` |
 | U5 | `SimplePike(1.0, 0.0, age=2).reproduce(0.0)` | devolve `SimplePike` com `age == 0` |
 | U6 | Peixe com `age = 1` (`maturity_age = 2`) | lança `NoChildException` |
 | U7 | `reproduce(1.0)` (densidade 1) | lança `NoChildException` |
@@ -475,7 +475,7 @@ def calc_95_ci(populations, t):
 
 
 def calc_prop_ci(successes, n):
-    """Devolve (p, 1.96 * sqrt(p * (1 - p) / n))."""
+    """IC de Wilson a 95 %. Devolve (p, inferior, superior)."""
     # TODO
     pass
 

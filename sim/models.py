@@ -8,7 +8,7 @@ from .exceptions import NoChildException
 class SimplePike:
     """A pike without an explicit behavioural profile."""
 
-    def __init__(self, birth_prob, death_prob, age=0, maturity_age=2, max_age=15):
+    def __init__(self, birth_prob, death_prob, age=0, maturity_age=2, max_age=12):
         self.birth_prob = birth_prob
         self.death_prob = death_prob
         self.age = age

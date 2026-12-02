@@ -12,7 +12,6 @@ import csv
 import math
 import random
 import matplotlib.pyplot as plt
-from pathlib import Path
 
 
 class NoChildException(Exception):
@@ -48,7 +47,7 @@ def _plot_two_curves(x_values, y_values_one, y_values_two, name_one, name_two,
 class SimplePike:
     """A pike without an explicit behavioural profile."""
 
-    def __init__(self, birth_prob, death_prob, age=0, maturity_age=2, max_age=15):
+    def __init__(self, birth_prob, death_prob, age=0, maturity_age=2, max_age=12):
         self.birth_prob = birth_prob
         self.death_prob = death_prob
         self.age = age
@@ -159,13 +158,23 @@ def calc_95_ci(populations, t):
     return mean, 1.96 * standard_error
 
 
-def calc_prop_ci(successes, n):
-    """Returns (proportion, half-width) of the 95% Wald interval."""
+def calc_prop_ci(successes, n, z=1.96):
+    """Returns (proportion, lower, upper) of the 95% Wilson interval.
+
+    Unlike the Wald interval, it is not symmetric around the proportion and
+    does not collapse to zero width when successes is 0 or n.
+    """
     if n <= 0 or successes < 0 or successes > n:
         raise ValueError("Use n > 0 e 0 <= successes <= n.")
     proportion = successes / n
-    width = 1.96 * math.sqrt(proportion * (1.0 - proportion) / n)
-    return proportion, width
+    z_squared = z * z
+    denominator = 1.0 + z_squared / n
+    centre = (proportion + z_squared / (2 * n)) / denominator
+    half_width = (z / denominator) * math.sqrt(
+        proportion * (1.0 - proportion) / n + z_squared / (4 * n * n))
+    lower = max(0.0, centre - half_width)
+    upper = min(1.0, centre + half_width)
+    return proportion, lower, upper
 
 
 def load_spring_index(filename):
@@ -178,10 +187,12 @@ def load_spring_index(filename):
     with open(filename, newline="", encoding="utf-8-sig") as csv_file:
         for row in csv.DictReader(csv_file):
             try:
-                year = int(row["ano"])
-                month = int(row["mes"])
-                volume_percent = float(row["volume_pct"])
-            except (KeyError, TypeError, ValueError):
+                # Accepts Portuguese (ano,mes,volume_pct) or English
+                # (year,month,vol_pct) headers.
+                year = int(row.get("ano", row.get("year")))
+                month = int(row.get("mes", row.get("month")))
+                volume_percent = float(row.get("volume_pct", row.get("vol_pct")))
+            except (TypeError, ValueError):
                 continue
             monthly_values.setdefault(year, {})[month] = volume_percent
     return {year: months[5] - months[3]

@@ -23,7 +23,7 @@ def simulation_without_control(num_trials=50, num_steps=60, birth_prob=0.75,
         trial = [reservoir.get_total_pop()]
         for _ in range(1, num_steps):
             trial.append(reservoir.update())
-        populations.append(trial[:num_steps])
+        populations.append(trial)
     return populations
 
 

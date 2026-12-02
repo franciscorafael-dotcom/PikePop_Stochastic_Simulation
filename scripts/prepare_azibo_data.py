@@ -12,7 +12,9 @@ print(df.head())
 #checking nulls
 print(df.isna().sum())
 #delete the nulls *last 2 columns are empty*
-df = df.dropna(axis=1)
+#drop only fully empty columns, then rows without a volume value
+df = df.dropna(axis=1, how="all")
+df = df.dropna(subset=["Vol"])
 print(df.head())
 #check max value on volume column
 print(df['Vol'].max()) #couldn't be more than 54470 dam3, which is the maximum capacity of the reservoir

@@ -24,10 +24,22 @@ def calc_95_ci(populations, t):
     return mean, 1.96 * standard_error
 
 
-def calc_prop_ci(successes, n):
-    """Return a proportion and its Wald 95% confidence half-width."""
+def calc_prop_ci(successes, n, z=1.96):
+    """Return a proportion and its Wilson 95% confidence interval.
+
+    Returns ``(proportion, lower, upper)``. Unlike the Wald interval, the
+    Wilson interval is not symmetric around the proportion and does not
+    collapse to zero width when ``successes`` is 0 or ``n``.
+    """
     if n <= 0 or successes < 0 or successes > n:
         raise ValueError("Use n > 0 and 0 <= successes <= n.")
     proportion = successes / n
-    width = 1.96 * math.sqrt(proportion * (1.0 - proportion) / n)
-    return proportion, width
+    z_squared = z * z
+    denominator = 1.0 + z_squared / n
+    centre = (proportion + z_squared / (2 * n)) / denominator
+    half_width = (z / denominator) * math.sqrt(
+        proportion * (1.0 - proportion) / n + z_squared / (4 * n * n)
+    )
+    lower = max(0.0, centre - half_width)
+    upper = min(1.0, centre + half_width)
+    return proportion, lower, upper

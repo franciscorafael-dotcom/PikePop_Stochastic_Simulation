@@ -23,12 +23,17 @@ class EnvironmentResponse(BaseModel):
 
 
 class SimulationRequest(BaseModel):
-    num_trials: int = Field(default=50, ge=1, le=1000)
-    num_steps: int = Field(default=60, ge=1, le=500)
+    # Limits match the dashboard controls and keep each request fast.
+    num_trials: int = Field(default=50, ge=1, le=200)
+    num_steps: int = Field(default=60, ge=1, le=120)
     birth_prob: float = Field(default=0.75, ge=0, le=1)
     death_prob: float = Field(default=0.25, ge=0, le=1)
-    max_pop: int = Field(default=1000, ge=1)
-    initial_pop: int = Field(default=100, ge=0)
+    max_pop: int = Field(default=1000, ge=1, le=5000)
+    initial_pop: int = Field(default=100, ge=0, le=5000)
+    include_trajectories: bool = Field(
+        default=False,
+        description="Also return every trial's raw trajectory (large response).",
+    )
 
 
 class ManagedSimulationRequest(SimulationRequest):
@@ -52,7 +57,7 @@ class ConfidenceSeries(BaseModel):
 class BaselineSimulationResponse(BaseModel):
     num_trials: int
     num_steps: int
-    populations: list[list[int]]
+    populations: list[list[int]] | None = None
     population: ConfidenceSeries
 
 
@@ -60,9 +65,10 @@ class ManagedSimulationResponse(BaseModel):
     scenario: str
     num_trials: int
     num_steps: int
-    populations: list[list[int]]
-    shy_populations: list[list[int]]
+    populations: list[list[int]] | None = None
+    shy_populations: list[list[int]] | None = None
     population: ConfidenceSeries
     shy_population: ConfidenceSeries
     extinction_probability: float
-    extinction_ci95_half_width: float
+    extinction_ci95_lower: float
+    extinction_ci95_upper: float

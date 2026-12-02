@@ -89,7 +89,7 @@ function renderManaged(result) {
   updateMetric("final-shy", Math.round(result.shy_population.mean[finalIndex]).toLocaleString("pt-PT"));
   updateMetric("extinction", `${(result.extinction_probability * 100).toFixed(1)}%`);
   const scenarioNames = { all: "todos os anos", favourable: "anos favoráveis", unfavourable: "anos desfavoráveis" };
-  byId("run-status").textContent = `${result.num_trials} ensaios · ${result.num_steps} anos · ${scenarioNames[result.scenario]} · IC de extinção ±${(result.extinction_ci95_half_width * 100).toFixed(1)} p.p.`;
+  byId("run-status").textContent = `${result.num_trials} ensaios · ${result.num_steps} anos · ${scenarioNames[result.scenario]} · IC de extinção (Wilson, 95%): ${(result.extinction_ci95_lower * 100).toFixed(1)}%–${(result.extinction_ci95_upper * 100).toFixed(1)}%`;
 }
 
 async function executeSimulation(event) {

@@ -17,11 +17,21 @@ class PopulationStatisticsTests(unittest.TestCase):
         self.assertEqual(mean, 12.0)
         self.assertAlmostEqual(half_width, 1.96 * 2 / math.sqrt(2))
 
-    def test_proportion_wald_interval(self):
-        proportion, half_width = calc_prop_ci(30, 100)
+    def test_proportion_wilson_interval(self):
+        proportion, lower, upper = calc_prop_ci(30, 100)
         self.assertAlmostEqual(proportion, 0.3)
-        self.assertAlmostEqual(half_width, 1.96 * math.sqrt(0.3 * 0.7 / 100))
-        self.assertEqual(calc_prop_ci(0, 20), (0.0, 0.0))
+        self.assertAlmostEqual(lower, 0.2189, places=4)
+        self.assertAlmostEqual(upper, 0.3959, places=4)
+
+    def test_wilson_interval_has_width_when_proportion_is_zero_or_one(self):
+        proportion, lower, upper = calc_prop_ci(0, 20)
+        self.assertEqual(proportion, 0.0)
+        self.assertEqual(lower, 0.0)
+        self.assertAlmostEqual(upper, 0.1611, places=4)
+        proportion, lower, upper = calc_prop_ci(20, 20)
+        self.assertEqual(proportion, 1.0)
+        self.assertAlmostEqual(lower, 1 - 0.1611, places=4)
+        self.assertEqual(upper, 1.0)
 
     def test_invalid_inputs_raise_value_error(self):
         with self.assertRaises(ValueError):

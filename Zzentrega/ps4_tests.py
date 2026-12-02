@@ -40,10 +40,14 @@ class StatisticsTests(unittest.TestCase):
         self.assertAlmostEqual(width, 2.7718585822512662)
 
     def test_proportion_interval(self):
-        proportion, width = ps4.calc_prop_ci(30, 100)
+        proportion, lower, upper = ps4.calc_prop_ci(30, 100)
         self.assertAlmostEqual(proportion, 0.3)
-        self.assertAlmostEqual(width, 0.0898, places=4)
-        self.assertEqual(ps4.calc_prop_ci(0, 20), (0.0, 0.0))
+        self.assertAlmostEqual(lower, 0.2189, places=4)
+        self.assertAlmostEqual(upper, 0.3959, places=4)
+        # Wilson keeps a positive width when no extinctions are observed.
+        proportion, lower, upper = ps4.calc_prop_ci(0, 20)
+        self.assertEqual((proportion, lower), (0.0, 0.0))
+        self.assertAlmostEqual(upper, 0.1611, places=4)
 
     def test_empty_average_and_invalid_proportion_are_rejected(self):
         with self.assertRaises(ValueError):
@@ -152,6 +156,14 @@ class EnvironmentalDataTests(unittest.TestCase):
             csv_file.flush()
             self.assertEqual(ps4.load_spring_index(csv_file.name), {2020: 10.0})
 
+    def test_spring_index_accepts_english_headers(self):
+        csv_text = "year,month,vol_pct\n2022,3,60\n2022,5,57\n2023,5,80\n"
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", newline="",
+                                         suffix=".csv") as csv_file:
+            csv_file.write(csv_text)
+            csv_file.flush()
+            self.assertEqual(ps4.load_spring_index(csv_file.name), {2022: -3.0})
+
 
 class SimulationTests(unittest.TestCase):
     """Confirms trajectory dimensions, including the initial entry at t=0."""
@@ -190,7 +202,7 @@ class SimulationTests(unittest.TestCase):
             self.assertLessEqual(455, ps4.calc_pop_avg(baseline, 29))
             self.assertLessEqual(ps4.calc_pop_avg(baseline, 29), 495)
             self.assertLessEqual(495, ps4.calc_pop_avg(baseline, 59))
-            self.assertLessEqual(ps4.calc_pop_avg(baseline, 59), 540)
+            self.assertLessEqual(ps4.calc_pop_avg(baseline, 59), 530)
 
             unfavourable_pool, favourable_pool = ps4.tercile_pools(make_test_pool())
             for pool, expected_at_29, expected_at_59 in (

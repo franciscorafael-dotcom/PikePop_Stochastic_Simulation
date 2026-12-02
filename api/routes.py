@@ -98,7 +98,7 @@ def run_baseline_simulation(request: SimulationRequest):
     return BaselineSimulationResponse(
         num_trials=request.num_trials,
         num_steps=request.num_steps,
-        populations=populations,
+        populations=populations if request.include_trajectories else None,
         population=_confidence_series(populations),
     )
 
@@ -144,17 +144,18 @@ def run_managed_simulation(request: ManagedSimulationRequest):
         drawdown_factor=request.drawdown_factor,
     )
     extinction_count = sum(population[-1] == 0 for population in populations)
-    extinction_probability, extinction_half_width = calc_prop_ci(
+    extinction_probability, extinction_lower, extinction_upper = calc_prop_ci(
         extinction_count, len(populations)
     )
     return ManagedSimulationResponse(
         scenario=request.scenario,
         num_trials=request.num_trials,
         num_steps=request.num_steps,
-        populations=populations,
-        shy_populations=shy_populations,
+        populations=populations if request.include_trajectories else None,
+        shy_populations=shy_populations if request.include_trajectories else None,
         population=_confidence_series(populations),
         shy_population=_confidence_series(shy_populations),
         extinction_probability=extinction_probability,
-        extinction_ci95_half_width=extinction_half_width,
+        extinction_ci95_lower=extinction_lower,
+        extinction_ci95_upper=extinction_upper,
     )
