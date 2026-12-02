@@ -1,7 +1,5 @@
 # Tests for the adapted Problem Set 4: pike in the Azibo Reservoir
 # Authors: Francisco Veiga (al82066), Marco Maceda (al66694)
-# Collaborators (discussion): Francisco Veiga and Marco Maceda
-# Time spent: fill in before submission.
 
 """Deterministic tests of model rules and statistical functions.
 

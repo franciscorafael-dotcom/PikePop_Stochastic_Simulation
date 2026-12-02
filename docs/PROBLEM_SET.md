@@ -356,9 +356,8 @@ Valores de calibração (seed 0, 30 ensaios, média das últimas 10 entradas): `
 
 **Antes de entregar:**
 1. Remover `random.seed(...)` do código.
-2. No início de cada ficheiro, em comentário: nome, colaboradores e horas gastas.
-3. Correr o código e os testes sem erros.
-4. O relatório é um **PDF** (não `.doc` nem `.docx`) com os 3 gráficos, os IC, a probabilidade de extinção e as respostas às questões 1–8.
+2. Correr o código e os testes sem erros.
+3. O relatório é um **PDF** (não `.doc` nem `.docx`) com os 3 gráficos, os IC, a probabilidade de extinção e as respostas às questões 1–8.
 
 ---
 
@@ -387,8 +386,6 @@ Valores de calibração (seed 0, 30 ensaios, média das últimas 10 entradas): `
 ```python
 # Problem Set 4 (adaptado): Dinâmica populacional do lúcio na Albufeira do Azibo
 # Nome: Francisco Veiga (al82066), Marco Maceda (al66694)
-# Colaboradores (Discussão):
-# Tempo:
 
 import csv
 import math
