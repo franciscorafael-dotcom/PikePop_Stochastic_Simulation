@@ -1,5 +1,7 @@
 # Azibo environmental data
 
+[Português](DATA.pt.md) · **English**
+
 `azibo_volume_data.csv` is the downloaded source series. The preparation script
 `scripts/prepare_azibo_data.py` converts stored volume to a percentage of the
 reservoir's 54,470 dam³ total capacity and writes the March and May observations

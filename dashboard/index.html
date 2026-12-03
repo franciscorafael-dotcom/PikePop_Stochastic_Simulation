@@ -5,90 +5,93 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102b25">
   <link rel="icon" type="image/png" href="/assets/icon.png">
-  <title>Azibo — Dinâmica do Lúcio</title>
+  <title data-i18n="pageTitle">Azibo — Dinâmica do Lúcio</title>
   <link rel="stylesheet" href="/dashboard/styles.css">
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="/" aria-label="Azibo, início">
+    <a class="brand" href="/" aria-label="Azibo, início" data-i18n-aria="brandAria">
       <span class="brand-mark" aria-hidden="true">≈</span>
       <span>Azibo</span>
     </a>
-    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Ativar modo escuro" title="Alternar tema"><span id="theme-icon" aria-hidden="true">☾</span></button>
+    <div class="top-actions">
+      <button class="theme-toggle lang-toggle" id="lang-toggle" type="button" aria-label="Switch to English" title="Mudar idioma / Change language"><span id="lang-label">EN</span></button>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Ativar modo escuro" title="Alternar tema" data-i18n-title="themeTitle"><span id="theme-icon" aria-hidden="true">☾</span></button>
+    </div>
   </header>
 
   <main class="page-shell">
     <section class="hero">
       <div class="hero-copy">
-        <h1>O futuro da<br><em>população de lúcios.</em></h1>
-        <p class="intro">Um pequeno laboratório para explorar a vida do lúcio nas águas tranquilas do Azibo.</p>
-        <a href="#explorer" class="text-link">Explorar simulações <span aria-hidden="true">↓</span></a>
+        <h1 data-i18n-html="heroTitle">O futuro da<br><em>população de lúcios.</em></h1>
+        <p class="intro" data-i18n="heroIntro">Um pequeno laboratório para explorar a vida do lúcio nas águas tranquilas do Azibo.</p>
+        <a href="#explorer" class="text-link"><span data-i18n="heroLink">Explorar simulações</span> <span aria-hidden="true">↓</span></a>
       </div>
       <div class="hero-art">
-        <img class="hero-pike" src="/assets/pike.jpg" alt="Lúcio a saltar da água">
+        <img class="hero-pike" src="/assets/pike.jpg" alt="Lúcio a saltar da água" data-i18n-alt="heroAlt">
       </div>
     </section>
 
-    <section class="data-strip" aria-label="Resumo dos dados ambientais">
-      <div><span class="strip-label">Anos com dados</span><strong id="years-count">—</strong></div>
-      <div><span class="strip-label">Variação na primavera</span><strong id="spring-range">—</strong></div>
-      <div><span class="strip-label">Local</span><strong>Albufeira do Azibo</strong></div>
-      <p id="data-note">A carregar a série ambiental…</p>
+    <section class="data-strip" aria-label="Resumo dos dados ambientais" data-i18n-aria="stripAria">
+      <div><span class="strip-label" data-i18n="yearsLabel">Anos com dados</span><strong id="years-count">—</strong></div>
+      <div><span class="strip-label" data-i18n="springLabel">Variação na primavera</span><strong id="spring-range">—</strong></div>
+      <div><span class="strip-label" data-i18n="placeLabel">Local</span><strong data-i18n="placeValue">Albufeira do Azibo</strong></div>
+      <p id="data-note" data-i18n="dataLoading">A carregar a série ambiental…</p>
     </section>
 
     <details class="how-it-works">
-      <summary>Como funciona este modelo?</summary>
+      <summary data-i18n="guideSummary">Como funciona este modelo?</summary>
       <div class="guide-grid">
-        <article><h3>O que significa um ano?</h3><p>Cada passo da simulação representa um ano. O primeiro ponto é a população inicial; os seguintes mostram a população depois de cada atualização.</p></article>
-        <article><h3>Como entram os dados do Azibo?</h3><p>Para cada ano completo, calculamos a diferença entre o volume armazenado em maio e em março. O modelo sorteia um desses valores históricos, com reposição, em cada ano simulado. Por isso, uma simulação de 120 anos pode reutilizar condições observadas.</p></article>
-        <article><h3>Porque faltam alguns anos?</h3><p>1989 não tem registos de março nem maio. 2023 tem março, mas não maio. Sem os dois meses não é possível calcular a variação primaveril, por isso esses anos não entram no índice ambiental.</p></article>
-        <article><h3>O que acontece aos peixes?</h3><p>Em cada ano aplicam-se mortalidade natural e, quando ativa, captura seletiva. Os sobreviventes envelhecem e podem gerar recrutas; a reprodução depende da densidade, do ambiente e do perfil comportamental.</p></article>
-        <article><h3>Como ler o gráfico?</h3><p>A linha mostra a média entre ensaios independentes. A faixa mostra o intervalo de confiança aproximado a 95%. Uma simulação é uma exploração do modelo, não um censo nem uma previsão da população real.</p></article>
-        <article><h3>O que muda com a captura?</h3><p>Os peixes ativos e tímidos têm probabilidades de captura diferentes. O plano começa no ano escolhido; o fator de descida da água altera o recrutamento a partir desse mesmo ano.</p><p><strong>Nota:</strong> se o “Início da captura” for 0, a captura nunca chega a ser ativada, ou seja, é como se não houvesse captura. O fator de descida da água continua a aplicar-se desde o primeiro ano.</p></article>
+        <article data-i18n-html="guide1"><h3>O que significa um ano?</h3><p>Cada passo da simulação representa um ano. O primeiro ponto é a população inicial; os seguintes mostram a população depois de cada atualização.</p></article>
+        <article data-i18n-html="guide2"><h3>Como entram os dados do Azibo?</h3><p>Para cada ano completo, calculamos a diferença entre o volume armazenado em maio e em março. O modelo sorteia um desses valores históricos, com reposição, em cada ano simulado. Por isso, uma simulação de 120 anos pode reutilizar condições observadas.</p></article>
+        <article data-i18n-html="guide3"><h3>Porque faltam alguns anos?</h3><p>1989 não tem registos de março nem maio. 2023 tem março, mas não maio. Sem os dois meses não é possível calcular a variação primaveril, por isso esses anos não entram no índice ambiental.</p></article>
+        <article data-i18n-html="guide4"><h3>O que acontece aos peixes?</h3><p>Em cada ano aplicam-se mortalidade natural e, quando ativa, captura seletiva. Os sobreviventes envelhecem e podem gerar recrutas; a reprodução depende da densidade, do ambiente e do perfil comportamental.</p></article>
+        <article data-i18n-html="guide5"><h3>Como ler o gráfico?</h3><p>A linha mostra a média entre ensaios independentes. A faixa mostra o intervalo de confiança aproximado a 95%. Uma simulação é uma exploração do modelo, não um censo nem uma previsão da população real.</p></article>
+        <article data-i18n-html="guide6"><h3>O que muda com a captura?</h3><p>Os peixes ativos e tímidos têm probabilidades de captura diferentes. O plano começa no ano escolhido; o fator de descida da água altera o recrutamento a partir desse mesmo ano.</p><p><strong>Nota:</strong> se o “Início da captura” for 0, a captura nunca chega a ser ativada, ou seja, é como se não houvesse captura. O fator de descida da água continua a aplicar-se desde o primeiro ano.</p></article>
       </div>
     </details>
 
     <section class="explorer" id="explorer">
       <div class="section-heading">
-        <div><h2>Vamos experimentar?</h2></div>
+        <div><h2 data-i18n="explorerTitle">Vamos experimentar?</h2></div>
       </div>
 
       <div class="workspace">
         <aside class="controls-panel">
-          <div class="mode-switch" role="tablist" aria-label="Tipo de simulação">
-            <button class="mode-button active" id="baseline-tab" role="tab" aria-selected="true" type="button">Natural</button>
-            <button class="mode-button" id="managed-tab" role="tab" aria-selected="false" type="button">Com captura</button>
+          <div class="mode-switch" role="tablist" aria-label="Tipo de simulação" data-i18n-aria="modeAria">
+            <button class="mode-button active" id="baseline-tab" role="tab" aria-selected="true" type="button" data-i18n="modeBaseline">Natural</button>
+            <button class="mode-button" id="managed-tab" role="tab" aria-selected="false" type="button" data-i18n="modeManaged">Com captura</button>
           </div>
           <form id="simulation-form">
             <div class="field-group">
-              <label for="scenario">Condições ambientais</label>
+              <label for="scenario" data-i18n="scenarioLabel">Condições ambientais</label>
               <select id="scenario" name="scenario">
-                <option value="all">Todos os anos observados</option>
-                <option value="favourable">Primaveras favoráveis</option>
-                <option value="unfavourable">Primaveras desfavoráveis</option>
+                <option value="all" data-i18n="scenarioAll">Todos os anos observados</option>
+                <option value="favourable" data-i18n="scenarioFav">Primaveras favoráveis</option>
+                <option value="unfavourable" data-i18n="scenarioUnfav">Primaveras desfavoráveis</option>
               </select>
             </div>
-            <div class="range-field"><label for="trials">Ensaios <output id="trials-output">50</output></label><input id="trials" type="range" min="10" max="200" step="10" value="50"></div>
-            <div class="range-field"><label for="steps">Anos simulados <output id="steps-output">60</output></label><input id="steps" type="range" min="20" max="120" step="10" value="60"></div>
+            <div class="range-field"><label for="trials"><span data-i18n="trialsLabel">Ensaios</span> <output id="trials-output">50</output></label><input id="trials" type="range" min="10" max="200" step="10" value="50"></div>
+            <div class="range-field"><label for="steps"><span data-i18n="stepsLabel">Anos simulados</span> <output id="steps-output">60</output></label><input id="steps" type="range" min="20" max="120" step="10" value="60"></div>
             <div class="two-fields">
-              <div class="field-group"><label for="birth">Recrutamento</label><input id="birth" type="number" min="0" max="1" step="0.05" value="0.75"></div>
-              <div class="field-group"><label for="death">Mortalidade</label><input id="death" type="number" min="0" max="1" step="0.05" value="0.25"></div>
+              <div class="field-group"><label for="birth" data-i18n="birthLabel">Recrutamento</label><input id="birth" type="number" min="0" max="1" step="0.05" value="0.75"></div>
+              <div class="field-group"><label for="death" data-i18n="deathLabel">Mortalidade</label><input id="death" type="number" min="0" max="1" step="0.05" value="0.25"></div>
             </div>
-            <div class="two-fields managed-field"><div class="field-group"><label for="control-step">Início da captura</label><input id="control-step" type="number" min="0" max="119" value="30"></div>
-              <div class="field-group"><label for="capture">Captura ativa</label><input id="capture" type="number" min="0" max="1" step="0.05" value="0.15"></div></div>
-            <div class="managed-field field-group"><label for="drawdown">Fator de descida da água</label><input id="drawdown" type="number" min="0" max="2" step="0.1" value="1"></div>
-            <button class="run-button" id="run-button" type="submit"><span>Executar simulação</span><span aria-hidden="true">↗</span></button>
+            <div class="two-fields managed-field"><div class="field-group"><label for="control-step" data-i18n="controlLabel">Início da captura</label><input id="control-step" type="number" min="0" max="119" value="30"></div>
+              <div class="field-group"><label for="capture" data-i18n="captureLabel">Captura ativa</label><input id="capture" type="number" min="0" max="1" step="0.05" value="0.15"></div></div>
+            <div class="managed-field field-group"><label for="drawdown" data-i18n="drawdownLabel">Fator de descida da água</label><input id="drawdown" type="number" min="0" max="2" step="0.1" value="1"></div>
+            <button class="run-button" id="run-button" type="submit"><span data-i18n="runButton">Executar simulação</span><span aria-hidden="true">↗</span></button>
           </form>
         </aside>
 
         <div class="results-panel">
-          <div class="results-head"><div><h3 id="result-title">A população ao longo do tempo</h3></div><span class="unit-label">Média e intervalo de confiança</span></div>
-          <div class="chart-wrap"><svg id="population-chart" viewBox="0 0 900 360" role="img" aria-label="Gráfico da população ao longo dos anos"></svg></div>
-          <div class="legend"><span><i class="legend-line total-line"></i>População total</span><span class="managed-field"><i class="legend-line shy-line"></i>Perfil tímido</span><span><i class="legend-band"></i>Intervalo de confiança</span></div>
+          <div class="results-head"><div><h3 id="result-title">A população ao longo do tempo</h3></div><span class="unit-label" data-i18n="unitLabel">Média e intervalo de confiança</span></div>
+          <div class="chart-wrap"><svg id="population-chart" viewBox="0 0 900 360" role="img" aria-label="Gráfico da população ao longo dos anos" data-i18n-aria="chartAria"></svg></div>
+          <div class="legend"><span><i class="legend-line total-line"></i><span data-i18n="legendTotal">População total</span></span><span class="managed-field"><i class="legend-line shy-line"></i><span data-i18n="legendShy">Perfil tímido</span></span><span><i class="legend-band"></i><span data-i18n="legendCI">Intervalo de confiança</span></span></div>
           <div class="metric-grid">
-          <article class="metric-card"><span>População final média</span><strong id="final-pop">—</strong><small>indivíduos no último ano</small></article>
-            <article class="metric-card managed-field"><span>Perfil tímido</span><strong id="final-shy">—</strong><small>média no último ano</small></article>
-            <article class="metric-card managed-field"><span>Probabilidade de extinção</span><strong id="extinction">—</strong><small>estimada nos ensaios</small></article>
+          <article class="metric-card"><span data-i18n="metricFinal">População final média</span><strong id="final-pop">—</strong><small data-i18n="metricFinalSub">indivíduos no último ano</small></article>
+            <article class="metric-card managed-field"><span data-i18n="metricShy">Perfil tímido</span><strong id="final-shy">—</strong><small data-i18n="metricShySub">média no último ano</small></article>
+            <article class="metric-card managed-field"><span data-i18n="metricExt">Probabilidade de extinção</span><strong id="extinction">—</strong><small data-i18n="metricExtSub">estimada nos ensaios</small></article>
           </div>
           <p class="status-message" id="run-status" aria-live="polite">Executa uma simulação para ver os resultados.</p>
         </div>

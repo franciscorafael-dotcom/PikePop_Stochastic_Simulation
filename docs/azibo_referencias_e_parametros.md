@@ -1,5 +1,7 @@
 # Verificação científica e documental --- Dinâmica Populacional do Lúcio na Albufeira do Azibo
 
+**Português** · [English](azibo_references_and_parameters.en.md)
+
 > **Objetivo:** reunir os dados físicos, ecológicos e biológicos
 > encontrados para fundamentar o projeto de introdução ao pensamento computacional e ciência de dados.\
 > **Nota metodológica:** distinguir sempre os valores
@@ -7,7 +9,6 @@
 > literatura sobre *Esox lucius* e dos parâmetros artificiais escolhidos
 > para a simulação.
 
-## 1. Características físicas e hidrográficas da Albufeira do Azibo
 ## 1. Características físicas e hidrográficas da Albufeira do Azibo
 
 | Parâmetro | Valor documentado | Observações |

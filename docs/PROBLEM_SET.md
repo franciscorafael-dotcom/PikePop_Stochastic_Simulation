@@ -1,5 +1,7 @@
 # Problem Set 4 (adaptado): Dinâmica Populacional do Lúcio (*Esox lucius*) na Albufeira do Azibo
 
+**Português** · [English](PROBLEM_SET.en.md)
+
 **Computação Básica · Proposta de problema para aprovação**
 
 **Grupo:** Francisco Veiga (al82066) · Marco Maceda (al66694)

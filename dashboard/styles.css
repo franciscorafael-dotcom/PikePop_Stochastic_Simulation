@@ -52,6 +52,9 @@ body,.topbar,.workspace,.data-strip,.how-it-works,.metric-card,.mode-switch,.fie
 /* Theme toggle: soft press. */
 .theme-toggle{display:grid;place-items:center}
 .theme-toggle:active{transform:scale(.92) rotate(-12deg)}
+.top-actions{display:flex;align-items:center;gap:10px}
+.lang-toggle{font:700 11px var(--sans);letter-spacing:.06em}
+.lang-toggle:hover{transform:none}.lang-toggle:active{transform:scale(.92)}
 #theme-icon{display:inline-block;transition:transform .45s var(--ease)}
 :root[data-theme="dark"] #theme-icon{transform:rotate(360deg)}
 

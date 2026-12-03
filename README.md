@@ -1,6 +1,8 @@
 # Dinâmica Populacional do Lúcio na Albufeira do Azibo
 
-Projeto de simulação estocástica da população de lúcio (*Esox lucius*) na Albufeira do Azibo. O modelo compara a dinâmica sem controlo com cenários de captura seletiva, perfis comportamentais e variação hidrológica baseada em dados do reservatório. O repositório também inclui uma API FastAPI e um dashboard web local.
+**Português** · [English](README.en.md)
+
+Projeto de simulação estocástica da população de lúcio (*Esox lucius*) na Albufeira do Azibo. O modelo compara a dinâmica sem controlo com cenários de captura seletiva, perfis comportamentais e variação hidrológica baseada em dados do reservatório. O repositório também inclui uma API FastAPI e um dashboard web local (disponível em português e inglês).
 
 **Grupo:** Francisco Veiga (al82066) · Marco Maceda (al66694)
 
@@ -10,7 +12,9 @@ O código reutilizável está em `sim/`, a API em `api/`, o dashboard em `dashbo
 
 - [Enunciado e especificação do modelo](docs/PROBLEM_SET.md)
 - [Referências e justificação dos parâmetros](docs/azibo_referencias_e_parametros.md)
-- [Notas sobre os dados ambientais](docs/DATA.md)
+- [Notas sobre os dados ambientais](docs/DATA.pt.md)
+
+Todos os documentos têm versão em inglês; o link está no topo de cada um.
 
 ## Requisitos
 
@@ -71,11 +75,11 @@ pip install -r requirements.txt
 python -m uvicorn api.main:app --reload
 ```
 
-Com o servidor em execução, abra [http://127.0.0.1:8000](http://127.0.0.1:8000) para usar o dashboard. A documentação interativa da API está em [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs). Para parar o servidor, use `Ctrl+C` no terminal. Para sair do ambiente virtual, execute `deactivate`.
+Com o servidor em execução, abra [http://127.0.0.1:8000](http://127.0.0.1:8000) para usar o dashboard; o botão **PT/EN** no topo alterna o idioma. A documentação interativa da API está em [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs). Para parar o servidor, use `Ctrl+C` no terminal. Para sair do ambiente virtual, execute `deactivate`.
 
 ## Dados ambientais
 
-O dashboard e o endpoint ambiental usam `data/azibo_volume_data_clean.csv`, preparado a partir do ficheiro de origem `data/azibo_volume_data.csv`. O modelo calcula, para cada ano com ambos os registos, a diferença entre o volume percentual de maio e o de março; anos incompletos são excluídos. As instruções e lacunas conhecidas estão em [docs/DATA.md](docs/DATA.md).
+O dashboard e o endpoint ambiental usam `data/azibo_volume_data_clean.csv`, preparado a partir do ficheiro de origem `data/azibo_volume_data.csv`. O modelo calcula, para cada ano com ambos os registos, a diferença entre o volume percentual de maio e o de março; anos incompletos são excluídos. As instruções e lacunas conhecidas estão em [docs/DATA.pt.md](docs/DATA.pt.md).
 
 Para voltar a preparar o CSV limpo, com o ambiente virtual ativo, execute na raiz:
 
@@ -99,12 +103,12 @@ python -m pytest
 |---|---|
 | `sim/` | Classes do modelo, simulações, estatística e transformação ambiental |
 | `api/` | Aplicação FastAPI, rotas e schemas de validação |
-| `dashboard/` | Interface web servida pela própria API |
+| `dashboard/` | Interface web servida pela própria API (PT/EN) |
 | `data/` | Série original e CSV de volume limpo |
 | `scripts/` | Preparação dos dados ambientais |
 | `tests/` | Testes unitários e de simulação |
 | `plots/` | Funções auxiliares de gráficos |
-| `docs/` | Enunciado, referências e notas dos dados |
+| `docs/` | Enunciado, referências e notas dos dados (PT e EN) |
 
 ## Limites e resultados
 
