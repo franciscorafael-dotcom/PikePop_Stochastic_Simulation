@@ -61,45 +61,86 @@ function drawChart(totalSeries, shySeries = null) {
       .map((value, index) => `${x(length - 1 - index)},${y(value)}`));
   chart.append(svgElement("polygon", { points: areaPoints.join(" "), class: "ci-area" }));
 
-  const addLine = (series, lineClass) => {
+  const addLine = (series, lineClass, dotClass) => {
     const points = series.mean.map((value, index) => `${index === 0 ? "M" : "L"}${x(index)},${y(value)}`).join(" ");
-    chart.append(svgElement("path", { d: points, class: lineClass }));
+    // pathLength="1" lets the CSS draw animation work for any line length.
+    chart.append(svgElement("path", { d: points, class: lineClass, pathLength: 1 }));
+    const last = series.mean.length - 1;
+    chart.append(svgElement("circle", { cx: x(last), cy: y(series.mean[last]), r: 4.5, class: dotClass }));
   };
-  addLine(totalSeries, "chart-line");
-  if (shySeries) addLine(shySeries, "chart-line shy");
+  addLine(totalSeries, "chart-line", "end-dot");
+  if (shySeries) addLine(shySeries, "chart-line shy", "end-dot shy");
 }
 
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const formatCount = (value) => Math.round(value).toLocaleString("pt-PT");
+const formatPercent = (value) => `${value.toFixed(1)}%`;
+
 function updateMetric(id, value) {
-  byId(id).textContent = value;
+  const element = byId(id);
+  cancelAnimationFrame(element._frame);
+  element._value = undefined;
+  element.textContent = value;
+}
+
+// Counts smoothly from the value currently shown to the new one.
+function animateMetric(id, target, format) {
+  const element = byId(id);
+  const start = Number.isFinite(element._value) ? element._value : 0;
+  element._value = target;
+  cancelAnimationFrame(element._frame);
+  if (reducedMotion.matches) {
+    element.textContent = format(target);
+    return;
+  }
+  const duration = 700;
+  const startTime = performance.now();
+  const step = (now) => {
+    const progress = Math.min(1, (now - startTime) / duration);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    element.textContent = format(start + (target - start) * eased);
+    if (progress < 1) element._frame = requestAnimationFrame(step);
+  };
+  element._frame = requestAnimationFrame(step);
+}
+
+function setStatus(text, isError = false) {
+  const status = byId("run-status");
+  status.textContent = text;
+  status.classList.toggle("error", isError);
+  status.classList.remove("flash");
+  void status.offsetWidth; // restart the fade animation
+  status.classList.add("flash");
 }
 
 function renderBaseline(result) {
   drawChart(result.population);
   const finalIndex = result.population.mean.length - 1;
-  updateMetric("final-pop", Math.round(result.population.mean[finalIndex]).toLocaleString("pt-PT"));
+  animateMetric("final-pop", result.population.mean[finalIndex], formatCount);
   updateMetric("final-shy", "—");
   updateMetric("extinction", "—");
-  byId("run-status").textContent = `${result.num_trials} ensaios · ${result.num_steps} anos · intervalo de confiança aproximado a 95%.`;
+  setStatus(`${result.num_trials} ensaios · ${result.num_steps} anos · intervalo de confiança aproximado a 95%.`);
 }
 
 function renderManaged(result) {
   drawChart(result.population, result.shy_population);
   const finalIndex = result.population.mean.length - 1;
-  updateMetric("final-pop", Math.round(result.population.mean[finalIndex]).toLocaleString("pt-PT"));
-  updateMetric("final-shy", Math.round(result.shy_population.mean[finalIndex]).toLocaleString("pt-PT"));
-  updateMetric("extinction", `${(result.extinction_probability * 100).toFixed(1)}%`);
+  animateMetric("final-pop", result.population.mean[finalIndex], formatCount);
+  animateMetric("final-shy", result.shy_population.mean[finalIndex], formatCount);
+  animateMetric("extinction", result.extinction_probability * 100, formatPercent);
   const scenarioNames = { all: "todos os anos", favourable: "anos favoráveis", unfavourable: "anos desfavoráveis" };
-  byId("run-status").textContent = `${result.num_trials} ensaios · ${result.num_steps} anos · ${scenarioNames[result.scenario]} · IC de extinção (Wilson, 95%): ${(result.extinction_ci95_lower * 100).toFixed(1)}%–${(result.extinction_ci95_upper * 100).toFixed(1)}%`;
+  setStatus(`${result.num_trials} ensaios · ${result.num_steps} anos · ${scenarioNames[result.scenario]} · IC de extinção (Wilson, 95%): ${(result.extinction_ci95_lower * 100).toFixed(1)}%–${(result.extinction_ci95_upper * 100).toFixed(1)}%`);
 }
 
 async function executeSimulation(event) {
   event?.preventDefault();
   const button = byId("run-button");
-  const status = byId("run-status");
+  const resultsPanel = document.querySelector(".results-panel");
   button.disabled = true;
+  button.classList.add("is-loading");
+  resultsPanel.classList.add("is-loading");
   button.querySelector("span:first-child").textContent = "A simular";
-  status.classList.remove("error");
-  status.textContent = "A executar ensaios estocásticos…";
+  setStatus("A executar ensaios estocásticos…");
 
   const common = {
     num_trials: Number(byId("trials").value),
@@ -133,10 +174,11 @@ async function executeSimulation(event) {
     if (activeMode === "baseline") renderBaseline(result);
     else renderManaged(result);
   } catch (error) {
-    status.textContent = `Não foi possível executar: ${error.message}`;
-    status.classList.add("error");
+    setStatus(`Não foi possível executar: ${error.message}`, true);
   } finally {
     button.disabled = false;
+    button.classList.remove("is-loading");
+    resultsPanel.classList.remove("is-loading");
     button.querySelector("span:first-child").textContent = "Executar simulação";
   }
 }

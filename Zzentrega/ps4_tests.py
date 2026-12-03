@@ -64,6 +64,11 @@ class PikeTests(unittest.TestCase):
         self.assertEqual(fish.get_age(), 12)
         self.assertTrue(fish.is_killed())
 
+    def test_default_max_age_is_twelve(self):
+        """U9 and U10 with the default max_age, so a wrong default is caught."""
+        self.assertTrue(ps4.SimplePike(1.0, 0.0, age=12).is_killed())
+        self.assertFalse(ps4.SimplePike(1.0, 0.0, age=11).is_killed())
+
     def test_mortality_probability_extremes(self):
         self.assertTrue(ps4.SimplePike(0.0, 1.0).is_killed())
         self.assertFalse(ps4.SimplePike(0.0, 0.0).is_killed())

@@ -16,6 +16,13 @@ class SimplePikeTests(unittest.TestCase):
         self.assertEqual(pike.get_age(), 3)
         self.assertTrue(pike.is_killed())
 
+    def test_default_max_age_is_twelve(self):
+        # U9 and U10: uses the default max_age, so a wrong default is caught.
+        self.assertTrue(SimplePike(0.5, 0.0, age=12).is_killed())
+        self.assertFalse(SimplePike(0.5, 0.0, age=11).is_killed())
+        self.assertTrue(BehavioralPike(0.5, 0.0, False, 0.5, 0.15, 0.15,
+                                       age=12).is_killed())
+
     def test_natural_mortality_probability_limits(self):
         self.assertFalse(SimplePike(0.5, 0.0).is_killed())
         self.assertTrue(SimplePike(0.5, 1.0).is_killed())
@@ -69,6 +76,11 @@ class BehavioralPikeTests(unittest.TestCase):
         shy = BehavioralPike(1, 0, True, 1, 0, 1, age=2)
         with self.assertRaises(NoChildException):
             shy.reproduce(0)
+        # U17, second part: the cost applies only to shy fish.
+        active = BehavioralPike(1, 0, False, 1, 0, 1, age=2)
+        child = active.reproduce(0)
+        self.assertIsInstance(child, BehavioralPike)
+        self.assertFalse(child.get_shy())
 
 
 class ManagedReservoirTests(unittest.TestCase):
